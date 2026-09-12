@@ -55,6 +55,42 @@ claude mcp list
 Then start `claude` and ask it something your manifest allows — e.g. "list
 the plants under $20."
 
+## Cursor — project or global config
+
+`.cursor/mcp.json` (or `~/.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "plant-shop": {
+      "url": "https://plantshop-agent.workers.dev/mcp"
+    }
+  }
+}
+```
+
+## VS Code / Copilot — `.vscode/mcp.json`
+
+```json
+{
+  "servers": {
+    "plant-shop": {
+      "type": "http",
+      "url": "https://plantshop-agent.workers.dev/mcp"
+    }
+  }
+}
+```
+
+## Codex CLI
+
+```bash
+codex mcp add plant-shop --url https://plantshop-agent.workers.dev/mcp
+```
+
+If your gateway requires an API key, put it in the environment and point Codex at
+it (`--bearer-token-env-var PLANT_SHOP_KEY`).
+
 ## Generic MCP config (any MCP-compatible agent)
 
 Most other MCP clients (desktop agent apps, custom harnesses, other
