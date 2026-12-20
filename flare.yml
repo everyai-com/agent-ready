@@ -1,0 +1,13 @@
+# flare.yml: agent-ready CI on Flare. Mirrors .github/workflows/ci.yml.
+# The setup-node npm cache becomes Flare's R2 cache on npm's tarball store.
+jobs:
+  build-and-test:
+    cache:
+      key: npm-cache-v1
+      paths: [.npm-cache]
+      restore-keys: [npm-cache-]
+    steps:
+      - run: node --version && npm --version
+      - run: npm ci --cache .npm-cache --prefer-offline --no-audit --no-fund
+      - run: npm run build
+      - run: npm test
